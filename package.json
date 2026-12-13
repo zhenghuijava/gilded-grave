@@ -1,0 +1,66 @@
+{
+  "name": "gilded-grave",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GILDED GRAVE - a cursed slot defense roguelite.",
+  "author": "Wangwen",
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:web": "node launch.js",
+    "serve": "node server.js",
+    "pack": "electron-builder --win --x64 --dir"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.wangwen.gildedgrave",
+    "productName": "GILDED GRAVE",
+    "artifactName": "GILDED_GRAVE_${version}_${arch}.${ext}",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "index.html",
+      "css/**/*",
+      "js/**/*",
+      "assets/**/*",
+      "build/icon.png",
+      "server.js",
+      "package.json",
+      "!assets/fonts/fusion.zip",
+      "!**/*.map"
+    ],
+    "extraFiles": [
+      {
+        "from": "RELEASE_README.txt",
+        "to": "README.txt"
+      },
+      {
+        "from": "assets/fonts/fusion",
+        "to": "LICENSES/Fusion-Pixel",
+        "filter": [
+          "OFL.txt",
+          "LICENSES/**/*"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}

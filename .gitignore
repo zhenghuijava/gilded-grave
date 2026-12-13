@@ -1,0 +1,17 @@
+node_modules/
+release/
+.tmp/
+
+# Local browser/Electron test profiles and generated QA artifacts
+browser-profile/
+qa-profile/
+*.log
+
+# Downloaded font archive; required font files and licenses are tracked
+assets/fonts/fusion.zip
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
